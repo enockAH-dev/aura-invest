@@ -1,0 +1,4 @@
+# Empêche l'accès direct aux fichiers sensibles
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>

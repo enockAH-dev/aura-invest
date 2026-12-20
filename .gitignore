@@ -1,0 +1,41 @@
+# --- Secrets & Environnement (NE JAMAIS ENVOYER SUR GITHUB) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+auth.json
+
+# --- Node.js / JavaScript / React ---
+node_modules/
+dist/
+build/
+.cache/
+npm-debug.log*
+yarn-error.log*
+
+# --- PHP / Laravel ---
+/vendor
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# --- Fichiers Système (Windows / Mac) & Éditeurs (VS Code) ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Aura Invest · Calculateur d’intérêts composés</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed-variant":"#005236","surface-dim":"#0b1326","on-tertiary-fixed":"#001a42","tertiary-fixed":"#d8e2ff","tertiary-fixed-dim":"#adc6ff","outline":"#86948a","secondary":"#4cd7f6","surface-container-low":"#131b2e","on-primary-fixed":"#002113","on-error":"#690005","surface":"#0b1326","on-error-container":"#ffdad6","secondary-fixed-dim":"#4cd7f6","surface-variant":"#2d3449","on-tertiary-container":"#00367a","on-tertiary-fixed-variant":"#004395","primary-container":"#10b981","inverse-primary":"#006c49","on-secondary-fixed":"#001f26","primary":"#4edea3","tertiary-container":"#71a1ff","on-primary-container":"#00422b","tertiary":"#adc6ff","on-secondary-container":"#00424e","outline-variant":"#3c4a42","secondary-fixed":"#acedff","on-surface-variant":"#bbcabf","on-secondary":"#003640","on-secondary-fixed-variant":"#004e5c","background":"#0b1326","inverse-on-surface":"#283044","surface-tint":"#4edea3","error-container":"#93000a","error":"#ffb4ab","inverse-surface":"#dae2fd","primary-fixed-dim":"#4edea3","on-primary":"#003824","primary-fixed":"#6ffbbe","surface-container-highest":"#2d3449","on-background":"#dae2fd","on-surface":"#dae2fd","surface-container":"#171f33","secondary-container":"#03b5d3","on-tertiary":"#002e6a","surface-container-lowest":"#060e20","surface-container-high":"#222a3d","surface-bright":"#31394d"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"2rem","margin-desktop":"3rem","space-sm":"0.5rem","gutter-sm":"1rem","space-xl":"2.5rem",gutter:"1.5rem","margin-mobile":"1rem","gutter-lg":"2rem","space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem"},fontFamily:{"display-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"label-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"numeric-ticker-md":["Inter"],"headline-md":["Plus Jakarta Sans"],"numeric-ticker-lg":["Inter"],"display-md-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"display-md":["Plus Jakarta Sans"],"label-lg":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"],"headline-sm":["Plus Jakarta Sans"]},fontSize:{"display-lg":["56px",{lineHeight:"64px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-md":["15px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"numeric-ticker-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"numeric-ticker-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"display-md-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg-mobile":["40px",{lineHeight:"48px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"400"}],"display-md":["40px",{lineHeight:"48px",letterSpacing:"-0.025em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"20px",letterSpacing:"0.005em",fontWeight:"400"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><div class="flex items-center gap-space-sm"><img alt="Aura Compound Finance Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VYp9knHOoGAYtYrXcko_Z0xGTE6Ql-WFgrda43myLz3GTv7rTp3-gQCrMADC5PXXG34k90b_W7LD3BnuXWJGsmNwLK_FTWIp7s1fBAQfir3T57KEE1mIYWZH4Fl5x30JgiUQwthLZPtuA9A26mTHqiVsE_KKE9ibYaF1YVWaIGMUJVvZZx_fLVywGN9iehcpJp6PH0kY8gyMqCryJ8MPv1ZoEXGZeCQkkw0utU3H32HPCl91mh4Al_dUE"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Aura Invest</span></div></div><div class="flex items-center gap-space-sm shrink-0"><label class="hidden sm:flex items-center px-space-sm py-space-xs bg-surface-container-low rounded-xl gap-space-xs"><span class="font-label-sm text-label-sm text-outline">DEVISE</span><select id="currency-select" class="bg-transparent text-on-surface font-label-md text-label-md font-semibold focus:outline-none cursor-pointer"><option class="bg-surface" value="EUR">€ EUR</option><option class="bg-surface" value="USD">$ USD</option><option class="bg-surface" value="XOF">FCFA XOF</option></select></label><div class="flex items-center gap-space-xs"><button id="btn-save" class="flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface rounded-xl transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-label-md text-label-md hidden sm:inline">Sauvegarder</span></button>
+<div id="auth-area" class="relative"></div></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-48 right-10 w-[420px] h-[420px] bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Header / Page Intro -->
+<section class="w-full px-margin-mobile md:px-margin lg:px-margin-desktop pt-space-lg pb-space-xl">
+<div class="flex flex-col gap-space-sm max-w-4xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+            Simulateur de patrimoine
+          </span>
+<span class="text-outline-variant font-label-sm text-label-sm">|</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">v1.0</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+          Calculateur d’intérêts <span class="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">composés</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+          Entre une somme, une durée et un rendement : vois ce que ton investissement devient avec les versements réguliers, l’inflation et la magie des intérêts composés.
+        </p>
+<!-- Scenario Presets -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-sm">
+<span class="font-label-sm text-label-sm text-outline uppercase mr-space-xs">Scénarios :</span>
+<button class="scenario-btn group flex items-center gap-space-xs px-space-sm py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" data-rate="6.0" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md">Prudent (6 %)</span>
+</button>
+<button class="scenario-btn group active-scenario flex items-center gap-space-xs px-space-sm py-1.5 rounded-xl bg-surface-container-high text-primary ring-1 ring-primary/30 transition-all shadow-sm" data-rate="8.5" type="button">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md font-semibold">Moyenne indices (8,5 %)</span>
+</button>
+<button class="scenario-btn group flex items-center gap-space-xs px-space-sm py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" data-rate="10.5" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md">Dynamique (10,5 %)</span>
+</button>
+<button class="scenario-btn group flex items-center gap-space-xs px-space-sm py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" data-rate="4.5" type="button">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-label-md text-label-md">Épargne rémunérée (4,5 %)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Two-Column Master Calculator Layout -->
+<section class="w-full px-margin-mobile md:px-margin lg:px-margin-desktop pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+<!-- Left Column: Parameters & Controls (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-lowest/50 -mx-space-lg -mt-space-lg px-space-lg pt-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Paramètres</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-lg hover:bg-surface-container transition-colors" id="reset-params" title="Réinitialiser" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1.5 rounded-lg hover:bg-surface-container transition-colors" id="copy-summary" title="Copier le résumé" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+</div>
+<!-- Form Inputs -->
+<form class="flex flex-col gap-space-lg" id="calculator-form" onsubmit="event.preventDefault();">
+<!-- Input 1: Initial Deposit -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="initial-capital">Capital initial</label>
+<span class="font-label-sm text-label-sm text-outline">Somme de départ</span>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl focus-within:ring-1 focus-within:ring-primary shadow-inner">
+<span class="cur-sym pl-space-md font-label-md text-label-md text-outline select-none">€</span>
+<input class="w-full bg-transparent px-space-sm py-2.5 font-numeric-ticker-md text-numeric-ticker-md text-on-surface focus:outline-none tracking-tight" id="initial-capital" max="250000" min="1000" step="1000" type="number" value="25000"/>
+<span class="pr-space-md font-label-sm text-label-sm text-on-surface-variant uppercase select-none cur-code">EUR</span>
+</div>
+<!-- Range Slider -->
+<div class="pt-space-xs flex items-center gap-space-sm">
+<input class="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer" id="initial-slider" max="250000" min="1000" step="1000" type="range" value="25000"/>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span id="lbl-init-min"></span>
+<span id="lbl-init-max"></span>
+</div>
+</div>
+<!-- Input 2: Monthly / Periodic Contribution -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="recurring-contribution">Versement régulier</label>
+<div class="inline-flex p-0.5 rounded-lg bg-surface-container-lowest">
+<button class="px-2 py-0.5 rounded-md font-label-sm text-label-sm bg-surface-container text-primary font-medium shadow-sm transition-all" id="freq-monthly" type="button">Mensuel</button>
+<button class="px-2 py-0.5 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="freq-annually" type="button">Annuel</button>
+</div>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl focus-within:ring-1 focus-within:ring-primary shadow-inner">
+<span class="cur-sym pl-space-md font-label-md text-label-md text-outline select-none">€</span>
+<input class="w-full bg-transparent px-space-sm py-2.5 font-numeric-ticker-md text-numeric-ticker-md text-on-surface focus:outline-none tracking-tight" id="recurring-contribution" max="10000" min="0" step="50" type="number" value="1200"/>
+<span class="pr-space-md font-label-sm text-label-sm text-on-surface-variant uppercase select-none" id="contrib-period-label">/ MOIS</span>
+</div>
+<div class="pt-space-xs flex items-center gap-space-sm">
+<input class="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer" id="recurring-slider" max="10000" min="0" step="50" type="range" value="1200"/>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span id="lbl-rec-min"></span>
+<span id="lbl-rec-max"></span>
+</div>
+</div>
+<!-- Input 3: Annual Interest Rate -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="interest-rate">Rendement annuel estimé</label>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Taux nominal</span>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl focus-within:ring-1 focus-within:ring-primary shadow-inner">
+<input class="w-full bg-transparent pl-space-md pr-space-sm py-2.5 font-numeric-ticker-md text-numeric-ticker-md text-on-surface focus:outline-none tracking-tight" id="interest-rate" max="25" min="1" step="0.1" type="number" value="8.5"/>
+<span class="pr-space-md font-label-md text-label-md text-outline select-none">%</span>
+<div class="flex flex-col gap-0.5 pr-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors leading-none" id="rate-up" type="button"><span class="material-symbols-outlined text-[16px]">expand_less</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors leading-none" id="rate-down" type="button"><span class="material-symbols-outlined text-[16px]">expand_more</span></button>
+</div>
+</div>
+<div class="pt-space-xs flex items-center gap-space-sm">
+<input class="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer" id="rate-slider" max="25" min="1" step="0.1" type="range" value="8.5"/>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>1,0 %</span>
+<span>25,0 %</span>
+</div>
+</div>
+<!-- Input 4: Investment Duration & Quick Chips -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="time-horizon">Durée (années)</label>
+<span class="font-label-md text-label-md text-primary font-bold" id="years-counter-label">20 ans</span>
+</div>
+<div class="flex items-center gap-space-xs pt-1 pb-1 flex-wrap">
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="5" type="button">5 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="10" type="button">10 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="15" type="button">15 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container-high ring-1 ring-primary/40 font-label-sm text-label-sm text-primary font-semibold transition-all" data-years="20" type="button">20 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="25" type="button">25 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="30" type="button">30 a</button>
+<button class="year-chip px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-years="40" type="button">40 a</button>
+</div>
+<div class="pt-space-xs flex items-center gap-space-sm">
+<input class="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer" id="years-slider" max="40" min="1" step="1" type="range" value="20"/>
+</div>
+</div>
+<!-- Advanced Settings Accordion -->
+<details class="group bg-surface-container-lowest/60 rounded-xl overflow-hidden transition-all">
+<summary class="flex items-center justify-between p-space-sm text-on-surface-variant hover:text-on-surface cursor-pointer select-none">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">settings_input_component</span>
+<span class="font-label-md text-label-md font-medium">Hypothèses avancées</span>
+</div>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-space-md pt-0 flex flex-col gap-space-sm font-body-sm text-body-sm">
+<div class="flex items-center justify-between pt-space-xs">
+<span class="text-on-surface">Capitalisation des intérêts</span>
+<select class="bg-surface-container text-on-surface font-label-sm text-label-sm rounded-lg px-2 py-1 focus:outline-none" id="compound-frequency">
+<option selected="" value="12">Mensuelle (standard)</option>
+<option value="1">Annuelle</option>
+<option value="4">Trimestrielle</option>
+<option value="365">Quotidienne</option>
+</select>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<div class="text-on-surface font-medium">Versements croissants</div>
+<div class="text-outline font-label-sm text-label-sm">Augmente les versements de 3 % chaque année</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="step-up-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<div class="text-on-surface font-medium">Ajusté de l’inflation (2,5 %)</div>
+<div class="text-outline font-label-sm text-label-sm">Montants en pouvoir d’achat d’aujourd’hui</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="inflation-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</details>
+<!-- Primary Action Calculate Button -->
+<button class="w-full relative group overflow-hidden bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg py-3.5 px-space-md rounded-xl font-bold flex items-center justify-center gap-space-xs shadow-[0_4px_24px_rgba(16,185,129,0.35)] hover:shadow-[0_4px_32px_rgba(16,185,129,0.5)] transition-all" id="calculate-btn" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-500 group-hover:rotate-180">sync</span>
+<span>Recalculer la projection</span>
+</button>
+</form>
+</div>
+<!-- Micro Telemetry / Confidence Banner -->
+<div class="bg-surface-container-lowest/60 rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Calcul par capitalisation composée</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Sans frais</span>
+</div>
+</div>
+<!-- Right Column: Visual Charts & Analytics Trajectory (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- KPI Summary Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- KPI 1: Final Balance -->
+<div class="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-space-md relative overflow-hidden flex flex-col justify-between shadow-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Valeur future</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold flex items-center gap-0.5" id="gain-badge">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  +241.5%
+                </span>
+</div>
+<div class="pt-space-sm pb-space-xs">
+<div class="font-numeric-ticker-lg text-numeric-ticker-lg text-primary tracking-tight" id="kpi-final-amount">$854,920</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Valeur totale du portefeuille</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-primary h-full w-full"></div>
+</div>
+</div>
+<!-- KPI 2: Total Invested Principal -->
+<div class="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-space-md flex flex-col justify-between shadow-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Total versé</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium" id="kpi-ratio-invested">0%</span>
+</div>
+<div class="pt-space-sm pb-space-xs">
+<div class="font-numeric-ticker-lg text-numeric-ticker-lg text-tertiary-fixed tracking-tight" id="kpi-total-invested">$313,000</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate" id="kpi-invested-breakdown">$25k init + $288k monthly</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-tertiary-fixed-dim h-full w-[36.6%]" id="bar-invested"></div>
+</div>
+</div>
+<!-- KPI 3: Compounded Earnings -->
+<div class="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-space-md flex flex-col justify-between shadow-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Intérêts gagnés</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium" id="kpi-ratio-interest">0%</span>
+</div>
+<div class="pt-space-sm pb-space-xs">
+<div class="font-numeric-ticker-lg text-numeric-ticker-lg text-secondary tracking-tight" id="kpi-total-interest">$541,920</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Richesse créée par le temps</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-secondary h-full w-[63.4%]" id="bar-interest"></div>
+</div>
+</div>
+</div>
+<!-- Main Interactive SVG Chart Container -->
+<div class="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md relative">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight" id="chart-title">Compound Growth Trajectory (20 ans)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Courbe de croissance : capital versé vs intérêts cumulés</p>
+</div>
+<!-- Chart Legends -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_rgba(78,222,163,0.6)]"></span>
+<span>Total</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Versé</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span>Intérêts</span>
+</div>
+</div>
+</div>
+<!-- SVG Visual Curve Canvas -->
+<div class="relative w-full h-[320px] bg-surface-container-lowest/80 rounded-xl p-space-sm overflow-hidden flex items-end">
+<!-- Grid Backdrop Pattern -->
+<svg class="absolute inset-0 w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 600 300">
+<defs>
+<!-- Gradient for Interest Area -->
+<lineargradient id="interestGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4cd7f6" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#4cd7f6" stop-opacity="0.0"></stop>
+</lineargradient>
+<!-- Gradient for Total Curve Area -->
+<lineargradient id="totalGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.0"></stop>
+</lineargradient>
+<filter height="140%" id="glow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="0" flood-color="#4edea3" flood-opacity="0.6" stddeviation="3"></fedropshadow>
+</filter>
+</defs>
+<!-- Grid Horizontal Lines -->
+<line stroke="#2d3449" stroke-dasharray="3 3" stroke-width="1" x1="30" x2="580" y1="50" y2="50"></line>
+<line stroke="#2d3449" stroke-dasharray="3 3" stroke-width="1" x1="30" x2="580" y1="120" y2="120"></line>
+<line stroke="#2d3449" stroke-dasharray="3 3" stroke-width="1" x1="30" x2="580" y1="190" y2="190"></line>
+<line stroke="#2d3449" stroke-dasharray="3 3" stroke-width="1" x1="30" x2="580" y1="260" y2="260"></line>
+<!-- Area Fill: Total Compounding -->
+<path d="M 40 260 C 160 250, 300 210, 420 140 C 490 100, 530 65, 570 30 L 570 260 L 40 260 Z" fill="url(#totalGrad)" id="svg-total-area"></path>
+<!-- Area Fill: Principal Floor -->
+<path d="M 40 260 L 570 160 L 570 260 L 40 260 Z" fill="#adc6ff" fill-opacity="0.08" id="svg-principal-area"></path>
+<!-- Principal Linear Path -->
+<path d="M 40 260 L 570 160" id="svg-principal-line" stroke="#adc6ff" stroke-dasharray="4 2" stroke-width="2"></path>
+<!-- Exponential Growth Dynamic Path -->
+<path d="M 40 260 C 160 250, 300 210, 420 140 C 490 100, 530 65, 570 30" fill="none" filter="url(#glow)" id="svg-total-line" stroke="#4edea3" stroke-width="3.5"></path>
+<!-- Milestone Indicator Nodes -->
+<g id="svg-dots"></g></svg>
+<!-- Year Tick Axis -->
+<div class="relative z-10 w-full flex justify-between px-6 pb-1 font-label-sm text-label-sm text-outline">
+<span id="tick-0">Année 0</span>
+<span id="tick-1">Année 5</span>
+<span id="tick-2">Année 10</span>
+<span id="tick-3">Année 15</span>
+<span class="text-primary font-bold" id="tick-4">Année 20</span>
+</div>
+<!-- Interactive Floating Data Tooltip Pin at Terminal Point -->
+<div class="absolute top-4 right-8 bg-surface-container-high/95 backdrop-blur-md p-space-sm rounded-xl border border-primary/20 shadow-xl pointer-events-none text-left">
+<div class="flex items-center gap-1 text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  <span id="tooltip-title"></span>
+                </div>
+<div class="font-numeric-ticker-md text-numeric-ticker-md text-on-surface mt-0.5" id="tooltip-balance">$854,920</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant mt-1 pt-1 border-t border-outline-variant/40">
+<span>Versé : <strong class="text-tertiary-fixed" id="tooltip-principal">$313k</strong></span>
+<span>Gain : <strong class="text-secondary" id="tooltip-gain">$541.9k</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone Step Breakdown Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs">
+<div class="bg-surface-container-lowest/80 p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-outline" id="ms-label-1">Année 5</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1" id="ms-val-1">$122,410</span>
+<span class="font-label-sm text-label-sm text-secondary" id="ms-pct-1"></span>
+</div>
+<div class="bg-surface-container-lowest/80 p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-outline" id="ms-label-2">Année 10</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1" id="ms-val-2">$304,820</span>
+<span class="font-label-sm text-label-sm text-secondary" id="ms-pct-2"></span>
+</div>
+<div class="bg-surface-container-lowest/80 p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-outline" id="ms-label-3">Année 15</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1" id="ms-val-3">$556,110</span>
+<span class="font-label-sm text-label-sm text-primary" id="ms-pct-3"></span>
+</div>
+<div class="bg-surface-container-lowest/80 p-space-sm rounded-lg flex flex-col ring-1 ring-primary/20">
+<span class="font-label-sm text-label-sm text-primary font-semibold" id="ms-label-4">Année 20</span>
+<span class="font-headline-sm text-headline-sm text-primary mt-1" id="ms-val-4">$854,920</span>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="ms-pct-4"></span>
+</div>
+</div>
+<!-- Export & Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-surface-container-highest/60">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">insights</span>
+<span>Projection théorique à rendement constant, hors frais et fiscalité.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-sm text-label-sm" id="btn-export-csv" type="button">
+<span class="material-symbols-outlined text-[16px]">table_view</span>
+<span>Exporter CSV</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-sm text-label-sm" id="btn-print" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Imprimer / PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Educational Visual Highlight: The Compounding Tipping Point -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Strategic Insight Card -->
+<div class="bg-surface-container-lowest/70 rounded-xl p-space-md flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[24px]">electric_bolt</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Le point de bascule</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  <span id="insight-1"></span>
+                </p>
+</div>
+</div>
+<!-- Asset Composition Ratio Card -->
+<div class="bg-surface-container-lowest/70 rounded-xl p-space-md flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[24px]">pie_chart</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Effet des intérêts composés</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  <span id="insight-2"></span>
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive JavaScript Engine -->
+
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-margin-mobile md:px-margin lg:px-margin-desktop py-space-lg text-center font-label-sm text-label-sm text-outline">© 2026 Aura Invest · Simulations indicatives, les performances passées ne préjugent pas des performances futures.</div></footer><!-- Modale connexion / inscription -->
+<div id="auth-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-space-md bg-black/60 backdrop-blur-sm">
+  <div class="w-full max-w-md bg-surface-container-low rounded-xl shadow-2xl p-space-lg relative">
+    <button id="auth-close" class="absolute top-3 right-3 text-on-surface-variant hover:text-on-surface p-1 rounded-lg" type="button" aria-label="Fermer"><span class="material-symbols-outlined">close</span></button>
+    <h2 class="font-headline-md text-headline-md text-on-surface" id="auth-title">Connexion</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="auth-sub">Retrouve tes simulations sur tous tes appareils.</p>
+    <div class="inline-flex p-0.5 rounded-lg bg-surface-container-lowest mt-space-md">
+      <button id="tab-login" type="button" class="px-4 py-1 rounded-md font-label-md text-label-md bg-surface-container text-primary font-medium">Se connecter</button>
+      <button id="tab-register" type="button" class="px-4 py-1 rounded-md font-label-md text-label-md text-on-surface-variant">Créer un compte</button>
+    </div>
+    <form id="auth-form" class="flex flex-col gap-space-sm mt-space-md" novalidate>
+      <label id="field-name" class="hidden flex-col gap-1 font-label-md text-label-md text-on-surface-variant">Prénom / nom
+        <input id="auth-name" autocomplete="name" maxlength="60" class="bg-surface-container-lowest rounded-xl px-space-md py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"/></label>
+      <label class="flex flex-col gap-1 font-label-md text-label-md text-on-surface-variant">E-mail
+        <input id="auth-email" type="email" autocomplete="email" class="bg-surface-container-lowest rounded-xl px-space-md py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"/></label>
+      <label class="flex flex-col gap-1 font-label-md text-label-md text-on-surface-variant">Mot de passe <span id="pwd-hint" class="hidden text-outline">(8 caractères minimum)</span>
+        <input id="auth-password" type="password" autocomplete="current-password" class="bg-surface-container-lowest rounded-xl px-space-md py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"/></label>
+      <p id="auth-error" class="hidden font-label-md text-label-md text-error" role="alert"></p>
+      <button id="auth-submit" type="submit" class="w-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg py-3 rounded-xl font-bold mt-space-xs">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modale « sauvegarder » -->
+<div id="save-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-space-md bg-black/60 backdrop-blur-sm">
+  <form id="save-form" class="w-full max-w-sm bg-surface-container-low rounded-xl shadow-2xl p-space-lg flex flex-col gap-space-sm">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface">Sauvegarder cette simulation</h2>
+    <input id="save-name" maxlength="80" placeholder="Ex. : Retraite à 60 ans" class="bg-surface-container-lowest rounded-xl px-space-md py-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary"/>
+    <p id="save-error" class="hidden font-label-md text-label-md text-error"></p>
+    <div class="flex justify-end gap-space-xs">
+      <button id="save-cancel" type="button" class="px-4 py-2 rounded-xl bg-surface-container text-on-surface-variant font-label-md text-label-md">Annuler</button>
+      <button type="submit" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<!-- Panneau « mes simulations » -->
+<div id="drawer" class="hidden fixed inset-0 z-[60]">
+  <div id="drawer-bg" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-surface-container-low shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between p-space-lg pb-space-md">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface">Mes simulations</h2>
+      <button id="drawer-close" type="button" class="text-on-surface-variant hover:text-on-surface p-1" aria-label="Fermer"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div id="drawer-list" class="flex-1 overflow-y-auto px-space-lg pb-space-lg flex flex-col gap-space-sm"></div>
+  </aside>
+</div>
+
+<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-surface-container-highest text-on-surface font-label-md text-label-md px-5 py-2.5 rounded-xl shadow-xl"></div>
+
+<script src="app.js"></script>
+</body></html>
